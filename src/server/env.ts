@@ -14,7 +14,9 @@ const schema = z
     BETTER_AUTH_SECRET: strict
       ? z.string().min(32, "must be at least 32 characters")
       : optional.transform((v) => v ?? "development-only-secret-do-not-use-in-production"),
-    BETTER_AUTH_URL: strict ? z.url() : optional.transform((v) => v ?? "http://localhost:3000"),
+    BETTER_AUTH_URL: strict
+      ? z.preprocess((v) => v || process.env.RENDER_EXTERNAL_URL, z.url())
+      : optional.transform((v) => v ?? "http://localhost:3000"),
     SMTP_URL: optional,
     EMAIL_FROM: optional,
   })

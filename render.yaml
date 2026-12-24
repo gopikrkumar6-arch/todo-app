@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: todo-app
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    disk:
+      name: todo-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: file:/app/data/todo.db
+      - key: BETTER_AUTH_SECRET
+        generateValue: true

@@ -38,6 +38,8 @@ Set `SMTP_URL` and `EMAIL_FROM` before opening the app to other people. Without 
 
 **Docker (one server).** Put `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in `.env`, then run `docker compose up -d --build`. Data is kept in the `todo-data` volume, so back it up. Put an HTTPS proxy such as Caddy in front, and make sure it sets `X-Forwarded-For`, which sign-in rate limits rely on.
 
+**Render.** Create a Blueprint from `render.yaml`. It generates `BETTER_AUTH_SECRET`, enables a persistent SQLite disk, and uses Render's `RENDER_EXTERNAL_URL` for `BETTER_AUTH_URL`.
+
 **Vercel.** Create a [Turso](https://turso.tech) database, then set `DATABASE_URL`, `DATABASE_AUTH_TOKEN`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in the project settings. Each deployment applies pending migrations, so give preview deployments their own database. A local SQLite file does not work on Vercel.
 
 `GET /api/health` returns 200 when the app can reach its database.

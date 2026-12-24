@@ -21,5 +21,5 @@ USER node
 VOLUME /app/data
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
-  CMD node -e "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
-CMD ["sh", "-c", "node scripts/migrate.mjs && exec node node_modules/next/dist/bin/next start"]
+  CMD sh -c "node -e \"fetch('http://localhost:' + (process.env.PORT || 3000) + '/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))\""
+CMD ["sh", "-c", "node scripts/migrate.mjs && exec node node_modules/next/dist/bin/next start -p ${PORT:-3000}"]
