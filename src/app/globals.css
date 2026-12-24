@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f4f6f3;
+  --panel: #ffffff;
+  --ink: #18211d;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --hover: #e8ede9;
+  --accent: #17624a;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --warn: #8f5300;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #121714;
+  --panel: #1a211d;
+  --ink: #e5ebe7;
+  --muted: #9daaa3;
+  --line: #303a35;
+  --hover: #252e29;
+  --accent: #7fd1ae;
+  --on-accent: #0d2119;
+  --danger: #ff9c92;
+  --warn: #eab464;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-panel px-4 text-sm font-medium whitespace-nowrap hover:bg-hover disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent hover:bg-accent hover:opacity-90;
+  }
+  .btn-danger {
+    @apply text-danger;
+  }
+  .icon-btn {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-hover hover:text-ink;
+  }
+  /* 16px on phones stops iOS from zooming in when a field gets focus */
+  .field {
+    @apply min-h-10 w-full rounded-lg border border-line bg-panel px-3 text-base text-ink placeholder:text-muted sm:text-sm;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
